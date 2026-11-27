@@ -17,18 +17,18 @@
          {
             var elem = window.document.createElement('a');
             elem.href = window.URL.createObjectURL(blob);
-            elem.download = filename;        
+            elem.download = filename;
             document.body.appendChild(elem);
-            elem.click();        
+            elem.click();
             document.body.removeChild(elem);
          }
       }
-   
+
       var seed = 1;
       function random() { var x = Math.sin(seed) * 10000; seed += 1; return x - Math.floor(x); }
       function uniform(min, max) { var r = random(); return min + r * (max - min); }
       function rbool() { return random() > 0.5; }
-      
+
       function $(id) { return document.getElementById(id); }
 
       function updateseed()     { $("_seed").value =    $("seed").value;          update(); }
@@ -37,7 +37,7 @@
       function update_seed()    { var val = parseFloat($("_seed").value);    if (!isNaN(val)) { $("seed").value = val; }    updateseed(); }
       function update_tabsize() { var val = parseFloat($("_tabsize").value); if (!isNaN(val)) { $("tabsize").value = val; } updatetabsize(); }
       function update_jitter()  { var val = parseFloat($("_jitter").value);  if (!isNaN(val)) { $("jitter").value = val; }  updatejitter(); }
-      
+
       var a, b, c, d, e, t, j, flip, xi, yi, xn, yn, vertical, offset, width, height, radius;
       function first() { e = uniform(-j, j); next();}
       function next()  { var flipold = flip; flip = rbool(); a = (flip == flipold ? -e: e); b = uniform(-j, j); c = uniform(-j, j); d = uniform(-j, j); e = uniform(-j, j);}
@@ -67,7 +67,7 @@
       function p8w() { return w(e); }
       function p9l() { return l(1.0); }
       function p9w() { return w(0.0); }
-      
+
       function parse_input()
       {
          seed = parseInt($("seed").value);
@@ -76,12 +76,12 @@
          xn = parseInt($("xn").value);
          yn = parseInt($("yn").value);
       }
-      
+
       function gen_dh()
       {
          var str = "";
          vertical = 0;
-         
+
          for (yi = 1; yi < yn; ++yi)
          {
             xi = 0;
@@ -97,12 +97,12 @@
          }
          return str;
       }
-         
+
       function gen_dv()
       {
          var str = "";
          vertical = 1;
-         
+
          for (xi = 1; xi < xn; ++xi)
          {
             yi = 0;
@@ -118,11 +118,11 @@
          }
          return str;
       }
-         
+
       function gen_db()
       {
          var str = "";
-         
+
          str += "M " + (offset + radius) + " " + (offset) + " ";
          str += "L " + (offset + width - radius) + " " + (offset) + " ";
          str += "A " + (radius) + " " + (radius) + " 0 0 1 " + (offset + width) + " " + (offset + radius) + " ";
@@ -134,7 +134,7 @@
          str += "A " + (radius) + " " + (radius) + " 0 0 1 " + (offset + radius) + " " + (offset) + " ";
          return str;
       }
-      
+
       function update()
       {
          width = parseInt($("width").value);
@@ -161,7 +161,7 @@
          $("puzzlepath_v").setAttribute("d", gen_dv());
          $("puzzlepath_b").setAttribute("d", gen_db());
       }
-      
+
       function generate()
       {
          width = parseInt($("width").value);
@@ -169,7 +169,7 @@
          radius = parseFloat($("radius").value);
          offset = 0.0;
          parse_input();
-         
+
          var data = "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" ";
          data += "width=\"" + width + "mm\" height=\"" + height + "mm\" viewBox=\"0 0 " + width + " " + height + "\">";
          data += "<path fill=\"none\" stroke=\"DarkBlue\" stroke-width=\"0.1\" d=\"";
@@ -182,7 +182,7 @@
          data += gen_db();
          data += "\"></path>";
          data += "</svg>";
-         
+
          save("jigsaw.svg", data);
       }
    </script>
