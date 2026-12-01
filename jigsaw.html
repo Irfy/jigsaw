@@ -176,18 +176,13 @@
          offset = 0.0;
          parse_input();
 
-         var data = "<svg xmlns=\"http://www.w3.org/2000/svg\" version=\"1.0\" ";
-         data += "width=\"" + width + "mm\" height=\"" + height + "mm\" viewBox=\"0 0 " + width + " " + height + "\">";
-         data += "<path fill=\"none\" stroke=\"DarkBlue\" stroke-width=\"0.1\" d=\"";
-         data += gen_dh();
-         data += "\"></path>";
-         data += "<path fill=\"none\" stroke=\"DarkRed\" stroke-width=\"0.1\" d=\"";
-         data += gen_dv();
-         data += "\"></path>";
-         data += "<path fill=\"none\" stroke=\"Black\" stroke-width=\"0.1\" d=\"";
-         data += gen_db();
-         data += "\"></path>";
-         data += "</svg>";
+         var data = `
+            <svg xmlns="http://www.w3.org/2000/svg" version="1.0" width="${width}mm" height="${height}mm" viewBox="0 0 ${width} ${height}">
+               <path fill="none" stroke="DarkBlue" d="${gen_dh()}"></path>
+               <path fill="none" stroke="DarkRed"  d="${gen_dv()}"></path>
+               <path fill="none" stroke="Black"    d="${gen_db()}"></path>
+            </svg>
+         `;
 
          save("jigsaw.svg", data);
       }
