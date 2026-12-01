@@ -34,9 +34,11 @@
       function updateseed()     { $("_seed").value =    $("seed").value;          update(); }
       function updatetabsize()  { $("_tabsize").value = $("tabsize").value + "%"; update(); }
       function updatejitter()   { $("_jitter").value =  $("jitter").value + "%";  update(); }
+      function updatestrokew()  { $("_strokew").value = $("strokew").value;       update(); }
       function update_seed()    { var val = parseFloat($("_seed").value);    if (!isNaN(val)) { $("seed").value = val; }    updateseed(); }
       function update_tabsize() { var val = parseFloat($("_tabsize").value); if (!isNaN(val)) { $("tabsize").value = val; } updatetabsize(); }
       function update_jitter()  { var val = parseFloat($("_jitter").value);  if (!isNaN(val)) { $("jitter").value = val; }  updatejitter(); }
+      function update_strokew() { var val = parseFloat($("_strokew").value); if (!isNaN(val)) { $("strokew").value = val; } updatestrokew(); }
 
       var a, b, c, d, e, t, j, flip, xi, yi, xn, yn, vertical, offset, width, height, radius, force, forceh, forcev;
       function first() { e = uniform(-j, j); next();}
@@ -144,6 +146,7 @@
          radius = parseFloat($("radius").value);
          forceh = parseInt($("forceh").value);
          forcev = parseInt($("forcev").value);
+         strokew = parseFloat($("strokew").value);
          var ratio = 1.0 * width / height;
          if (ratio > 1.5)
          {
@@ -164,6 +167,9 @@
          $("puzzlepath_h").setAttribute("d", gen_dh());
          $("puzzlepath_v").setAttribute("d", gen_dv());
          $("puzzlepath_b").setAttribute("d", gen_db());
+         $("puzzlepath_h").setAttribute("stroke-width", strokew);
+         $("puzzlepath_v").setAttribute("stroke-width", strokew);
+         $("puzzlepath_b").setAttribute("stroke-width", strokew);
       }
 
       function generate()
@@ -178,9 +184,9 @@
 
          var data = `
             <svg xmlns="http://www.w3.org/2000/svg" version="1.0" width="${width}mm" height="${height}mm" viewBox="0 0 ${width} ${height}">
-               <path fill="none" stroke="DarkBlue" d="${gen_dh()}"></path>
-               <path fill="none" stroke="DarkRed"  d="${gen_dv()}"></path>
-               <path fill="none" stroke="Black"    d="${gen_db()}"></path>
+               <path fill="none" stroke="DarkBlue" stroke-width="${strokew}" d="${gen_dh()}"></path>
+               <path fill="none" stroke="DarkRed"  stroke-width="${strokew}" d="${gen_dv()}"></path>
+               <path fill="none" stroke="Black"    stroke-width="${strokew}" d="${gen_db()}"></path>
             </svg>
          `;
 
@@ -210,6 +216,11 @@
          <td>Corner Radius:</td>
          <td><input id="radius" type="text" value="2.0" size="4" oninput="update()"/> mm</td>
          <td></td>
+      </tr>
+      <tr>
+         <td>Stroke Width:</td>
+         <td><input id="_strokew" type="text" value="1" oninput="update_strokew()"/></td>
+         <td><input id="strokew" type="range" value="1" min="0" max="5" step="0.1" oninput="updatestrokew()"/></td>
       </tr>
       <tr>
          <td>Bulges:</td>
